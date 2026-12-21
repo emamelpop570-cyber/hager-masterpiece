@@ -25,7 +25,7 @@ body.ui #prog{opacity:.8}body.fin #prog{opacity:0}
 st.insertAdjacentHTML('beforeend',`<button id="endBtn" class="b" aria-label="النهاية"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg></button>
 <button id="home" class="b" aria-label="العودة للوحة كاملة"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 <div id="prog"><u><b></b></u><span></span></div>
-<div id="ap"><label id="lm" hidden>موسيقى<input id="vm" type="range" min="0" max="1" step=".05" value=".55"></label><label>طبيعة<input id="va" type="range" min="0" max="1" step=".05" value=".35"></label><label>رنين<input id="vc" type="range" min="0" max="1" step=".05" value=".5"></label></div>`);
+<div id="ap"><label id="lm" hidden>موسيقى<input id="vm" type="range" min="0" max="1" step=".05" value=".55"></label><label>رنين<input id="vc" type="range" min="0" max="1" step=".05" value=".5"></label></div>`);
 $('#sunBtn svg').classList.add('s');
 $('#sunBtn').insertAdjacentHTML('beforeend','<svg class="m" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>');
 /* discovery (saved in localStorage) */
@@ -34,17 +34,14 @@ function disc(id){if(D.has(id))return;D.add(id);try{localStorage.setItem('hm',JS
 if(!D.has('all')&&[...D].length>=10){D.add('all');setTimeout(()=>toast('اتفتحلك سرّ: كل حاجة هنا اتعملت عشانك.'),2600)}}
 const cool=(k,ms=700)=>{const n=performance.now();if(CD[k]>n)return 0;CD[k]=n+ms;return 1};
 /* audio: independent volumes; ambience + chimes are generated, music is assets/piano.mp3 */
-function initAudio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();AC.resume();GC=AC.createGain();GC.gain.value=vol.c;GC.connect(AC.destination);GA=AC.createGain();GA.gain.value=vol.a;GA.connect(AC.destination);
-const nb=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-[['lowpass',420,.5,.2],['bandpass',2600,.7,.09]].forEach(([t,f,q,g])=>{const s=AC.createBufferSource();s.buffer=nb;s.loop=true;const fl=AC.createBiquadFilter();fl.type=t;fl.frequency.value=f;fl.Q.value=q;const gn=AC.createGain();gn.gain.value=g;s.connect(fl);fl.connect(gn);gn.connect(GA);s.start();
-if(t=='lowpass'){const o=AC.createOscillator(),og=AC.createGain();o.frequency.value=.12;og.gain.value=.12;o.connect(og);og.connect(gn.gain);o.start()}})}catch(e){}}
+function initAudio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();AC.resume();GC=AC.createGain();GC.gain.value=vol.c;GC.connect(AC.destination);GA=AC.createGain();GA.gain.value=0;GA.connect(AC.destination);}catch(e){}}
 function chime(v=1,n){if(!AC)return;const f=[523.25,587.33,659.25,783.99,880,1046.5][n??Math.floor(Math.random()*6)],t=AC.currentTime;
 for(const[m,g]of[[1,.22],[2.01,.07]]){const o=AC.createOscillator(),e=AC.createGain();o.frequency.value=f*m;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g*v,t+.01);e.gain.exponentialRampToValueAtTime(.0005,t+2);o.connect(e);e.connect(GC);o.start(t);o.stop(t+2.1)}}
 const oe=$('#enter').onclick;$('#enter').onclick=e=>{initAudio();oe(e)};
 $('#snd').hidden=false;au.addEventListener('loadedmetadata',()=>{$('#lm').hidden=false},{once:true});
 $('#snd').onclick=()=>$('#ap').classList.toggle('on');
 const sl=(id,f)=>$(id).oninput=e=>f(+e.target.value);
-sl('#vm',v=>{vol.m=v;if(v&&au.paused)au.play().catch(()=>{});fade(v)});sl('#va',v=>{vol.a=v;if(GA)GA.gain.value=v});sl('#vc',v=>{vol.c=v;if(GC)GC.gain.value=v});
+sl('#vm',v=>{vol.m=v;if(v&&au.paused)au.play().catch(()=>{});fade(v)});sl('#vc',v=>{vol.c=v;if(GC)GC.gain.value=v});
 /* camera: pinch, drag, wheel, double-tap, reset */
 const loc=(X,Y)=>{const r=st.getBoundingClientRect();return{x:W/2+(X-r.left-W/2-cam.x)/cam.k,y:H/2+(Y-r.top-H/2-cam.y)/cam.k}};
 const sv=p=>[(p.x-OX)/S,(p.y-OY)/S];
