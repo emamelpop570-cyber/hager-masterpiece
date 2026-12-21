@@ -198,8 +198,8 @@ function finale(){gather=1;$('#world').classList.add('zoom');$('#warm').style.op
 $('#sunBtn').onclick=sunrise;$('#flower').onclick=bloom;
 $('#moon').onclick=()=>{if(T>.3)return;ring($('#mrg'));const[x,y]=P2(290,170);burst(x,y,'#fff4d0',40,1.6,1800)};
 $('#orn').onclick=()=>toast('كل لوحة أثرية بتخبّي سرّ صغير… وإنتِ سرّها الجميل.');
-/* music: plays assets/piano.mp3 only if the file exists */
-let fi,muted=0;const au=new Audio('assets/piano.mp3');au.loop=true;au.volume=0;
+/* music: the supplied file assets/Lovesong_MP3_160K_.mp3 */
+let fi,muted=0;const au=new Audio('assets/Lovesong_MP3_160K_.mp3');au.loop=true;au.volume=0;au.preload='auto';au.setAttribute('playsinline','');
 function fade(to){clearInterval(fi);fi=setInterval(()=>{const v=au.volume+(to-au.volume)*.1;au.volume=Math.min(1,Math.max(0,v));if(Math.abs(to-v)<.01){au.volume=to;clearInterval(fi);if(!to)au.pause()}},60)}
 au.addEventListener('loadedmetadata',()=>{$('#snd').hidden=false},{once:true});
 $('#snd').onclick=function(){muted=!muted;this.classList.toggle('mut',muted);if(muted)fade(0);else{au.play().catch(()=>{});fade(.55)}};
@@ -209,5 +209,6 @@ setTimeout(()=>{B.classList.add('t');for(let i=0;i<7;i++)setTimeout(()=>{const[x
 setTimeout(()=>{B.classList.remove('t');B.classList.add('ui')},9400)};
 </script>
 <script src="v2.js"></script>
+<script src="v3.js"></script>
 </body>
 </html>
