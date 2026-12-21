@@ -51,7 +51,7 @@ const sv=p=>[(p.x-OX)/S,(p.y-OY)/S];
 function setCam(x,y,k,sm){cam.k=Math.min(3.2,Math.max(1,k));const a=(cam.k-1)*W/2,b=(cam.k-1)*H/2;cam.x=Math.min(a,Math.max(-a,x));cam.y=Math.min(b,Math.max(-b,y));
 wd.style.transition=sm?'transform 1.4s cubic-bezier(.4,0,.2,1)':'none';wd.style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.k})`;$('#home').classList.toggle('on',cam.k>1.01)}
 const focus=(x,y,k)=>setCam(-k*(x-W/2),-k*(y-H/2),k,1);
-st.addEventListener('pointerdown',e=>{if(e.target.closest('button,#ap'))return;if(!Object.keys(PT).length)drag=0;PT[e.pointerId]={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY};
+st.addEventListener('pointerdown',e=>{if(e.target.closest('button,#ap,#jr,#msg'))return;if(!Object.keys(PT).length)drag=0;PT[e.pointerId]={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY};
 if(Object.keys(PT).length==2){const[a,b]=Object.values(PT);d0=Math.hypot(a.x-b.x,a.y-b.y)||1;k0=cam.k}});
 st.addEventListener('pointermove',e=>{ptr=loc(e.clientX,e.clientY);const p=PT[e.pointerId];if(!p)return;
 if(Object.keys(PT).length==2){p.x=e.clientX;p.y=e.clientY;const[a,b]=Object.values(PT);drag=1;setCam(cam.x,cam.y,k0*Math.hypot(a.x-b.x,a.y-b.y)/d0)}
@@ -86,7 +86,7 @@ else if(k==4){b.th=-1.2;toast('لقيتيني! كنت مستخبية ورا ال
 else if(k==5)[0,2,4,3].forEach((n,i)=>setTimeout(()=>chime(1,n),i*180));
 else if(k==6){b.fol=5000;toast('تعالي… هاجي معاكي شوية.')}}
 function revealHidden(){const f=SP[4];f.style.opacity=1;f.style.pointerEvents='';setTimeout(()=>chime(.8,5),700)}
-st.addEventListener('click',e=>{if(e.target.closest('button,#ap'))return;if(drag){drag=0;e.stopPropagation();e.preventDefault();return}
+st.addEventListener('click',e=>{if(e.target.closest('button,#ap,#jr,#msg'))return;if(drag){drag=0;e.stopPropagation();e.preventDefault();return}
 const p=loc(e.clientX,e.clientY);let h=null,dm=1e9;for(const b of bfs){if(b.k<0||(b.a<.05&&!b.hid))continue;const d=Math.hypot(b.x-p.x,b.y-p.y);if(d<Math.max(30,b.s*1.8)&&d<dm){h=b;dm=d}}
 if(h){e.stopPropagation();e.preventDefault();if(h.hid){h.hid=0;h.a=.2;disc('b4');revealHidden()}onBf(h)}},true);
 /* flowers: 6 of the nearest garden flowers get their own personality */
